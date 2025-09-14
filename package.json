@@ -9,8 +9,8 @@
     "format": "biome format --write",
     "build:post": "echo '#!/bin/sh\nPORT=8080 node server.js' > .next/standalone/run.sh && mkdir -p dist && cd .next/standalone && zip -r ../../dist/admin.zip .",
     "build": "next build && bun run build:post",
-    "dev:deploy:next": "aws s3 cp --recursive .next/static s3://{s3}/_next/static --profile private",
-    "dev:deploy:static": "aws s3 cp --recursive ./public s3://{s3}/static --profile private",
+    "dev:deploy:next": "aws s3 cp --recursive .next/static s3://{s3}/_next/static",
+    "dev:deploy:static": "aws s3 cp --recursive ./public s3://{s3}/static",
     "dev:deploy:lambda": "aws lambda update-function-code --function-name {lambda} --zip-file fileb://dist/admin.zip"
   },
   "dependencies": {
