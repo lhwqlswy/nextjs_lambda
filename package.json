@@ -1,0 +1,30 @@
+{
+  "name": "my-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "start": "next start",
+    "lint": "biome check",
+    "format": "biome format --write",
+    "build:post": "echo '#!/bin/sh\nPORT=8080 node server.js' > .next/standalone/run.sh && mkdir -p dist && cd .next/standalone && zip -r ../../dist/admin.zip .",
+    "build": "next build && bun run build:post",
+    "dev:deploy:next": "aws s3 cp --recursive .next/static s3://{s3}/_next/static --profile private",
+    "dev:deploy:static": "aws s3 cp --recursive ./public s3://{s3}/static --profile private",
+    "dev:deploy:lambda": "aws lambda update-function-code --function-name {lambda} --zip-file fileb://dist/admin.zip"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "next": "15.5.3"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@tailwindcss/postcss": "^4",
+    "tailwindcss": "^4",
+    "@biomejs/biome": "2.2.0"
+  }
+}
