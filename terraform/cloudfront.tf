@@ -15,31 +15,6 @@ resource "aws_cloudfront_origin_access_control" "lambda" {
   signing_protocol                  = "sigv4"
 }
 
-# CloudFront関数 - Next.js Server Actions用のヘッダー修正
-resource "aws_cloudfront_function" "fix_headers" {
-  name    = "${local.full_service_name}-fix-headers"
-  runtime = "cloudfront-js-1.0"
-  publish = true
-  code    = <<EOF
-function handler(event) {
-  var request = event.request;
-  var headers = request.headers;
-
-  // Set the correct host header for Next.js Server Actions
-  // This ensures x-forwarded-host matches the origin domain
-  // headers['host'] = { value: '${local.web_domain_name}' };
-  
-  // Ensure x-forwarded-host is set correctly
-  headers['x-forwarded-host'] = { value: '${local.web_domain_name}' };
-  
-  // Set x-forwarded-proto for HTTPS
-  // headers['x-forwarded-proto'] = { value: 'https' };
-
-  return request;
-}
-EOF
-}
-
 # CloudFrontディストリビューション
 resource "aws_cloudfront_distribution" "main" {
   enabled             = true
@@ -107,12 +82,6 @@ resource "aws_cloudfront_distribution" "main" {
 
     # Lambda用の場合は全ヘッダーを転送
     origin_request_policy_id = "b689b0a8-53d0-40ab-baf2-68738e2966ac"
-
-    # Next.js Server Actions用のヘッダー修正
-    function_association {
-      event_type   = "viewer-request"
-      function_arn = aws_cloudfront_function.fix_headers.arn
-    }
   }
 
   # 地理的制限

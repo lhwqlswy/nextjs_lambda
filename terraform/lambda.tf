@@ -67,6 +67,7 @@ resource "aws_lambda_function_url" "main" {
     allow_origins     = ["https://${local.web_domain_name}"]
     allow_methods     = ["GET", "POST", "PUT", "DELETE", "PATCH"]
     allow_headers = [
+      "authorization",
       "content-type",
       "accept",
       "accept-encoding",
